@@ -68,6 +68,6 @@ function ConvertTo-PSString {
             return "{$InputObject}"
         }
 
-        return ConvertTo-PSString $InputObject.ToString() -UseQuotes
+        return ConvertTo-PSString ([System.Convert]::ToString($InputObject, [cultureinfo]::InvariantCulture)) -UseQuotes
     }
 }
