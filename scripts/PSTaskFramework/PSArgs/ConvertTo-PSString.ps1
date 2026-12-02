@@ -41,10 +41,10 @@ function ConvertTo-PSString {
         if ($InputObject -is [string]) {
             if ($InputObject.IndexOfAny("`r`n`t") -ge 0) {
                 # Must use double quotes due to escape characters.
-                return '"' + ($InputObject -replace '["$`]', '`$0').Replace("`r", '`r').Replace("`n", '`n').Replace("`t", '`t') + '"'
+                return '"' + ($InputObject -replace '["$`\u201C-\u201E]', '`$0').Replace("`r", '`r').Replace("`n", '`n').Replace("`t", '`t') + '"'
             }
-            if ($UseQuotes -OR $InputObject.IndexOfAny('''"` $(){},;&|#@<>') -ge 0) {
-                return "'" + $InputObject.Replace("'", "''") + "'"
+            if ($UseQuotes -OR $InputObject -match '[''"` $(){},;&|#@<>\u2018-\u201E]') {
+                return "'" + ($InputObject -replace "['\u2018-\u201B]", '$0$0') + "'"
             }
             return $InputObject ? $InputObject : "''"
         }
