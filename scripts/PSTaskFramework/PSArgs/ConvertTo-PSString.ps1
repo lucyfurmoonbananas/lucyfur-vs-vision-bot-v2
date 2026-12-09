@@ -43,7 +43,7 @@ function ConvertTo-PSString {
                 # Must use double quotes due to escape characters.
                 return '"' + ($InputObject -replace '["$`\u201C-\u201E]', '`$0').Replace("`r", '`r').Replace("`n", '`n').Replace("`t", '`t') + '"'
             }
-            if ($UseQuotes -OR $InputObject -match '[''"` $(){},;&|#@<>\u2018-\u201E]') {
+            if ($UseQuotes -OR $InputObject -match '[''"`\s\0$(){},;&|#@<>\u2018-\u201E]') {
                 return "'" + ($InputObject -replace "['\u2018-\u201B]", '$0$0') + "'"
             }
             return $InputObject ? $InputObject : "''"
