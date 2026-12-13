@@ -50,7 +50,10 @@ function ConvertTo-PSString {
         }
 
         if ($InputObject -is [bool] -OR $InputObject -is [switch]) { return '$' + $InputObject.ToString() }
-        if ($InputObject -is [int] -OR $InputObject -is [int64] -OR ($InputObject -is [double] -and [double]::IsFinite($InputObject))) { return $InputObject.ToString([cultureinfo]::InvariantCulture) }
+        if ($InputObject.GetType() -in [byte], [sbyte], [int16], [uint16], [int], [uint32], [int64], [uint64], [bigint], [decimal] -OR (($InputObject -is [double] -OR $InputObject -is [single]) -and [double]::IsFinite($InputObject))) {
+            # d/n suffixes keep decimal and bigint from re-parsing as a lossy double.
+            return $InputObject.ToString([cultureinfo]::InvariantCulture) + ($InputObject -is [decimal] ? 'd' : $InputObject -is [bigint] ? 'n' : '')
+        }
         if ($InputObject -is [datetime] -OR $InputObject -is [System.DateTimeOffset]) { return "'" + $InputObject.ToString('O') + "'" }
 
         if ($InputObject -is [System.Management.Automation.PSCustomObject]) {
