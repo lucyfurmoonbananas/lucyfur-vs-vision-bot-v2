@@ -35,8 +35,8 @@ function Get-VariableFromOuterSession {
         state, i.e., the first stack frame whose lexical session state is different from this
         module's session state.
 
-        It will emit a warning if it fails to find the variable. Use `-WarningAction Stop`
-        to convert the warning to an exception, or use `-WarningAction Ignore` to suppress it.
+        It writes an error if it fails to find the variable, or a warning instead if
+        -WarningIfNotFound is used. Use `-ErrorAction Ignore` to suppress the error.
 
         !IMPORTANT USAGE NOTES!
 
