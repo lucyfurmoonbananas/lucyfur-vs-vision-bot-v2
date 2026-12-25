@@ -81,7 +81,7 @@ function Invoke-TaskAsAdministrator {
             $exitCode = $global:LASTEXITCODE
             if ($LastTaskContext) {
                 $LastTaskContext | Out-Host
-                if ($LastTaskContext.Results.ContainsKey($TaskName)) {
+                if ($LastTaskContext.Results.Contains($TaskName)) {
                     $LastTaskContext.Results[$TaskName] | Out-Host
                     $exitCode = $LastTaskContext.Results[$TaskName].ExitCode ?? $exitCode
                 }
