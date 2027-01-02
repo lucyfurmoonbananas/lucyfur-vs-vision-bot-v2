@@ -93,7 +93,7 @@ function Get-TaskFrameworkHelp {
     $taskDescription = $task.Description
     if ($taskDescription) {
         # ensure ends with a period
-        $taskDescription = $taskDescription -replace '\.\s*$', '.'
+        $taskDescription = ($taskDescription.TrimEnd() -replace '\.$', '') + '.'
     }
     $taskAction = $task.Action ?? ([scriptblock]::Create("
         <#
